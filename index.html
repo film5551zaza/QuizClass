@@ -335,19 +335,23 @@
     <!-- พื้นที่ทำงานครู (แสดงหลังล็อกอินแล้ว) -->
     <div id="host-workspace" class="hidden space-y-6">
 
-    <!-- แถบเมนูย่อยของครู -->
+    <!-- แถบเมนูย่อยของครูพร้อมไอคอนชัดเจน -->
     <nav class="flex items-center gap-1.5 bg-white p-1.5 rounded-2xl border border-slate-200 w-full sm:w-fit overflow-x-auto shadow-xs">
-      <button type="button" data-host-tab="live" class="host-tab-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold transition bg-slate-900 text-white">
-        จัดการแข่งขันสด
+      <button type="button" data-host-tab="live" class="host-tab-btn shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition bg-slate-900 text-white">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span>จัดการแข่งขันสด</span>
       </button>
-      <button type="button" data-host-tab="builder" class="host-tab-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold transition text-slate-600 hover:bg-slate-100">
-        คลังข้อสอบ (Quiz Builder)
+      <button type="button" data-host-tab="builder" class="host-tab-btn shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition text-slate-600 hover:bg-slate-100">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+        <span>คลังข้อสอบ</span>
       </button>
-      <button type="button" data-host-tab="analytics" class="host-tab-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold transition text-slate-600 hover:bg-slate-100">
-        วิเคราะห์ผลการเรียนรู้
+      <button type="button" data-host-tab="analytics" class="host-tab-btn shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition text-slate-600 hover:bg-slate-100">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        <span>วิเคราะห์ผ่านเกณฑ์</span>
       </button>
-      <button id="btn-tab-admin" type="button" data-host-tab="admin" class="host-tab-btn hidden shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold transition text-slate-600 hover:bg-slate-100">
-        จัดการสิทธิ์ครู (Admin)
+      <button id="btn-tab-admin" type="button" data-host-tab="admin" class="host-tab-btn hidden shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition text-slate-600 hover:bg-slate-100">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        <span>จัดการสิทธิ์ครู</span>
       </button>
     </nav>
 
@@ -522,10 +526,11 @@
               <thead>
                 <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-600 uppercase">
                   <th class="py-3.5 px-4">อันดับ</th>
-                  <th class="py-3.5 px-4">รหัส / ชื่อนักเรียน</th>
+                  <th class="py-3.5 px-4">รหัสนักเรียน / ชื่อเล่น</th>
                   <th class="py-3.5 px-4">ทีม</th>
                   <th class="py-3.5 px-4 text-right">คะแนน</th>
                   <th class="py-3.5 px-4 text-right">ความแม่นยำ</th>
+                  <th class="py-3.5 px-4 text-center">สถานะเกณฑ์</th>
                   <th class="py-3.5 px-4">หัวข้อที่ควรเสริม</th>
                 </tr>
               </thead>
@@ -546,14 +551,18 @@
 
         <form id="form-create-quiz" class="space-y-2.5 pb-4 border-b border-slate-100">
           <input id="new-quiz-title" type="text" required placeholder="ชื่อชุดคำถามใหม่..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-blue-600 focus:outline-none text-sm font-semibold" />
-          <div class="flex gap-2">
-            <input id="new-quiz-subject" type="text" placeholder="รายวิชา (เช่น วิทยาการคำนวณ)" class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 focus:border-blue-600 focus:outline-none text-xs" />
-            <button type="submit" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shrink-0 transition">+ สร้างชุด</button>
+          <div class="grid grid-cols-12 gap-2">
+            <input id="new-quiz-subject" type="text" placeholder="รายวิชา" class="col-span-7 px-3 py-2 rounded-xl border border-slate-300 focus:border-blue-600 focus:outline-none text-xs" />
+            <div class="col-span-5 relative">
+              <input id="new-quiz-pass-pct" type="number" min="10" max="100" value="60" required title="เกณฑ์ผ่าน (%)" class="w-full pl-3 pr-7 py-2 rounded-xl border border-slate-300 focus:border-blue-600 focus:outline-none text-xs font-mono font-bold" />
+              <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-bold text-slate-400">%</span>
+            </div>
           </div>
           <label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer pt-0.5">
             <input id="new-quiz-public" type="checkbox" class="rounded accent-emerald-600 w-4 h-4" />
             <span>แชร์เป็นคลังข้อสอบสาธารณะ (ให้ครูท่านอื่นใช้ได้)</span>
           </label>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">+ สร้างชุดคำถามใหม่</button>
         </form>
 
         <div id="builder-quiz-list" class="space-y-2 max-h-[420px] overflow-y-auto"></div>
@@ -622,21 +631,51 @@
       </div>
     </div>
 
-    <!-- ========== TAB 3: วิเคราะห์ผลการเรียนรู้ (LEARNING ANALYTICS) ========== -->
+    <!-- ========== TAB 3: วิเคราะห์ผลการเรียนรู้และเกณฑ์ผ่าน (PASS/FAIL ANALYTICS) ========== -->
     <div id="host-tab-analytics" class="hidden space-y-6">
-      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <h1 class="text-2xl font-extrabold text-slate-900">แดชบอร์ดวิเคราะห์จุดอ่อนการเรียนรู้</h1>
-          <p class="text-sm text-slate-600 mt-0.5">ดูภาพรวมความเข้าใจแยกตามห้องเรียน หัวข้อความรู้ และนักเรียนรายบุคคล</p>
+          <h1 class="text-2xl font-extrabold text-slate-900">แดชบอร์ดติดตามเกณฑ์ผ่านรายบุคคล</h1>
+          <p class="text-sm text-slate-600 mt-0.5">ตรวจสอบว่านักเรียนคนใดผ่านเกณฑ์หรือต้องซ่อมเสริม พร้อมจุดอ่อนรายหัวข้อ</p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
           <select id="analytics-filter-classroom" class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-semibold bg-white">
             <option value="all">ทุกห้องเรียน</option>
           </select>
-          <button id="btn-refresh-analytics" type="button" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold transition">
-            รีเฟรชข้อมูล
+          <select id="analytics-pass-threshold" title="กำหนดเกณฑ์ผ่าน" class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-semibold bg-white">
+            <option value="50">เกณฑ์ผ่าน 50%</option>
+            <option value="60" selected>เกณฑ์ผ่าน 60%</option>
+            <option value="70">เกณฑ์ผ่าน 70%</option>
+            <option value="80">เกณฑ์ผ่าน 80%</option>
+          </select>
+          <button id="btn-export-analytics-csv" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            <span>Export CSV</span>
           </button>
+          <button id="btn-refresh-analytics" type="button" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold transition">
+            รีเฟรช
+          </button>
+        </div>
+      </div>
+
+      <!-- สรุปตัวเลขภาพรวมการผ่านเกณฑ์ (KPI Strip) -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5">
+          <div class="text-xs font-semibold text-slate-500">นักเรียนทั้งหมด</div>
+          <div id="kpi-total-students" class="font-mono text-3xl font-extrabold text-slate-900 tabular-nums mt-1">0</div>
+        </div>
+        <div class="bg-emerald-50 rounded-2xl border border-emerald-200 p-5">
+          <div class="text-xs font-semibold text-emerald-700">ผ่านเกณฑ์แล้ว</div>
+          <div id="kpi-passed-students" class="font-mono text-3xl font-extrabold text-emerald-700 tabular-nums mt-1">0</div>
+        </div>
+        <div class="bg-rose-50 rounded-2xl border border-rose-200 p-5">
+          <div class="text-xs font-semibold text-rose-700">ไม่ผ่านเกณฑ์ (ต้องซ่อมเสริม)</div>
+          <div id="kpi-failed-students" class="font-mono text-3xl font-extrabold text-rose-700 tabular-nums mt-1">0</div>
+        </div>
+        <div class="bg-blue-50 rounded-2xl border border-blue-200 p-5">
+          <div class="text-xs font-semibold text-blue-700">อัตราผ่านเกณฑ์รวม</div>
+          <div id="kpi-pass-rate" class="font-mono text-3xl font-extrabold text-blue-700 tabular-nums mt-1">0%</div>
         </div>
       </div>
 
@@ -646,21 +685,33 @@
         <div id="analytics-topics-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </div>
 
-      <!-- รายชื่อนักเรียนสะสม + หัวข้อที่บกพร่อง -->
+      <!-- รายชื่อนักเรียนสะสม + สถานะผ่าน/ไม่ผ่านเกณฑ์ -->
       <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="px-6 py-5 border-b border-slate-100 flex items-center justify-between">
-          <h2 class="text-lg font-bold text-slate-900">รายงานความเชี่ยวชาญรายบุคคล (เรียงจากผู้ที่ควรเสริมทักษะก่อน)</h2>
-          <span id="analytics-student-total" class="text-sm font-semibold text-slate-500">0 คน</span>
+        <div class="px-6 py-4 border-b border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <h2 class="text-lg font-bold text-slate-900">สถานะผ่านเกณฑ์รายบุคคล</h2>
+            <span id="analytics-student-total" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-bold tabular-nums">0 คน</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="analytics-filter-status" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+              <option value="all">แสดงทุกสถานะ</option>
+              <option value="fail">เฉพาะไม่ผ่านเกณฑ์ (ต้องซ่อมเสริม)</option>
+              <option value="pass">เฉพาะผ่านเกณฑ์แล้ว</option>
+            </select>
+            <input id="analytics-search-student" type="text" placeholder="ค้นหารหัสนักเรียน / ชื่อเล่น..." class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-semibold focus:border-blue-600 focus:outline-none w-52" />
+          </div>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
               <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-600 uppercase">
-                <th class="py-3.5 px-4">รหัส / ชื่อนักเรียน</th>
+                <th class="py-3.5 px-4">รหัสนักเรียน / ชื่อเล่น</th>
                 <th class="py-3.5 px-4">ห้อง</th>
-                <th class="py-3.5 px-4 text-right">ตอบทั้งหมด</th>
-                <th class="py-3.5 px-4 text-right">ความแม่นยำรวม</th>
-                <th class="py-3.5 px-4">หัวข้อที่ยังไม่ผ่านเกณฑ์ (&lt; 60%)</th>
+                <th class="py-3.5 px-4 text-right whitespace-nowrap">ตอบถูก / ทั้งหมด</th>
+                <th class="py-3.5 px-4 text-right whitespace-nowrap">ความแม่นยำรวม</th>
+                <th class="py-3.5 px-4 text-center whitespace-nowrap">ผลการประเมิน</th>
+                <th class="py-3.5 px-4">หัวข้อที่ยังไม่ผ่านเกณฑ์</th>
               </tr>
             </thead>
             <tbody id="analytics-students-body" class="divide-y divide-slate-100 text-sm"></tbody>
@@ -751,40 +802,34 @@
     <section id="play-view-join" class="flex-1 flex flex-col justify-center space-y-5">
       <div class="text-center space-y-2">
         <img src="data:image/jpeg;base64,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" alt="QuizClass" class="w-16 h-16 mx-auto rounded-2xl shadow-md ring-2 ring-white object-cover" />
-        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">เข้าร่วมการแข่งขัน</h1>
-        <p class="text-sm text-slate-600">กรอกรหัสห้อง ข้อมูลนักเรียน และเลือกทีมของคุณ</p>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">เข้าร่วมห้องแข่งขัน</h1>
+        <p class="text-sm text-slate-600">กรอกรหัส PIN รหัสนักเรียน ชื่อเล่น และเลือกทีมของคุณ</p>
       </div>
 
-      <form id="join-form" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+      <form id="join-form" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
         <div id="join-error" class="hidden rounded-xl bg-rose-50 border border-rose-200 text-rose-800 px-3.5 py-2.5 text-sm font-medium"></div>
 
         <div>
-          <label for="input-pin" class="block text-sm font-bold text-slate-700 mb-1">รหัสห้อง (PIN 6 หลัก)</label>
+          <label for="input-pin" class="block text-sm font-bold text-slate-700 mb-1.5">รหัสห้อง (PIN 6 หลัก)</label>
           <input id="input-pin" type="text" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="เช่น 482910" required
-            class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-blue-600 focus:outline-none font-mono text-2xl font-extrabold text-center tracking-widest text-slate-900 tabular-nums placeholder:text-slate-300 placeholder:text-lg placeholder:font-sans placeholder:tracking-normal transition" />
+            class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 border-2 border-slate-200 focus:bg-white focus:border-blue-600 focus:outline-none font-mono text-2xl font-extrabold text-center tracking-widest text-slate-900 tabular-nums placeholder:text-slate-400 placeholder:text-base placeholder:font-sans placeholder:tracking-normal transition" />
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-          <div class="sm:col-span-1">
-            <label for="input-student-code" class="block text-xs font-bold text-slate-700 mb-1">รหัสนักเรียน</label>
-            <input id="input-student-code" type="text" maxlength="20" placeholder="เช่น 1042" required
-              class="w-full px-3 py-3 rounded-2xl border-2 border-slate-200 focus:border-blue-600 focus:outline-none text-base font-semibold text-slate-900" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="input-student-code" class="block text-xs font-bold text-slate-700 mb-1.5">รหัสนักเรียน</label>
+            <input id="input-student-code" type="text" maxlength="20" autocomplete="off" placeholder="เช่น 1042" required
+              class="w-full px-4 py-3 rounded-2xl bg-slate-50 border-2 border-slate-200 focus:bg-white focus:border-blue-600 focus:outline-none font-mono text-base font-bold text-slate-900 placeholder:font-sans placeholder:font-normal placeholder:text-slate-400 transition" />
           </div>
-          <div class="sm:col-span-2">
-            <label for="input-full-name" class="block text-xs font-bold text-slate-700 mb-1">ชื่อ-นามสกุล (ส่งครู)</label>
-            <input id="input-full-name" type="text" maxlength="50" placeholder="ด.ช./ด.ญ. ..." required
-              class="w-full px-3 py-3 rounded-2xl border-2 border-slate-200 focus:border-blue-600 focus:outline-none text-base font-semibold text-slate-900" />
+          <div>
+            <label for="input-nickname" class="block text-xs font-bold text-slate-700 mb-1.5">ชื่อเล่นในเกม</label>
+            <input id="input-nickname" type="text" maxlength="24" autocomplete="off" placeholder="พิมพ์ชื่อเล่น..." required
+              class="w-full px-4 py-3 rounded-2xl bg-slate-50 border-2 border-slate-200 focus:bg-white focus:border-blue-600 focus:outline-none text-base font-semibold text-slate-900 placeholder:text-slate-400 transition" />
           </div>
         </div>
 
         <div>
-          <label for="input-nickname" class="block text-xs font-bold text-slate-700 mb-1">ชื่อเล่น (แสดงบนจอเกม)</label>
-          <input id="input-nickname" type="text" maxlength="24" autocomplete="off" placeholder="พิมพ์ชื่อเล่น..." required
-            class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-blue-600 focus:outline-none text-base font-semibold text-slate-900 placeholder:text-slate-400 transition" />
-        </div>
-
-        <div>
-          <span class="block text-xs font-bold text-slate-700 mb-1.5">เลือกสังกัดทีม</span>
+          <span class="block text-xs font-bold text-slate-700 mb-2">เลือกสังกัดทีม</span>
           <div id="team-selector" class="grid grid-cols-2 gap-2.5"></div>
         </div>
 
@@ -1318,7 +1363,7 @@
       document.querySelectorAll('.host-tab-btn').forEach(btn => {
         const isMe = btn.getAttribute('data-host-tab') === tab;
         const isHidden = btn.classList.contains('hidden');
-        btn.className = `host-tab-btn ${isHidden ? 'hidden ' : ''}shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold transition ${
+        btn.className = `host-tab-btn ${isHidden ? 'hidden ' : ''}shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition ${
           isMe ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'
         }`;
       });
@@ -1802,14 +1847,16 @@
         `;
       }).join('');
 
-      // ตารางรายบุคคล
+      // ตารางรายบุคคล (พร้อมสถานะผ่าน/ไม่ผ่านเกณฑ์)
       const totalQ = Math.max(1, hostQuestions.length);
+      const roomQuiz = allQuizzes.find(q => q.id === hostRoom?.quiz_id);
+      const passThreshold = roomQuiz?.pass_score_pct ?? 60;
       const sortedPlayers = [...hostPlayers].sort((a, b) => (b.score || 0) - (a.score || 0));
-      document.getElementById('report-student-count').textContent = `ทั้งหมด ${sortedPlayers.length} คน`;
+      document.getElementById('report-student-count').textContent = `ทั้งหมด ${sortedPlayers.length} คน (เกณฑ์ผ่าน ${passThreshold}%)`;
 
       const tbody = document.getElementById('report-table-body');
       if (sortedPlayers.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-slate-400">ไม่มีข้อมูลนักเรียนในห้องนี้</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="py-10 text-center text-slate-400">ไม่มีข้อมูลนักเรียนในห้องนี้</td></tr>`;
         return;
       }
 
@@ -1817,6 +1864,10 @@
         const team = TEAMS.find(t => t.id === p.team) || TEAMS[0];
         const correct = p.correct_count || 0;
         const accuracy = Math.round((correct / totalQ) * 100);
+        const isPassed = accuracy >= passThreshold;
+        const passBadge = isPassed
+          ? `<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">ผ่านเกณฑ์</span>`
+          : `<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-extrabold">ไม่ผ่านเกณฑ์</span>`;
         const weakTopics = getStudentWeakTopics(p.id);
         const weakHtml = weakTopics.length > 0
           ? weakTopics.map(wt => `<span class="inline-block px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold mr-1 mb-1">${escapeHtml(wt)}</span>`).join('')
@@ -1826,8 +1877,8 @@
           <tr class="hover:bg-slate-50/80 transition">
             <td class="py-3.5 px-4 font-mono font-bold text-slate-700 tabular-nums">#${idx + 1}</td>
             <td class="py-3.5 px-4">
-              <div class="font-bold text-slate-900">${escapeHtml(p.full_name || p.nickname)}</div>
-              <div class="text-xs text-slate-500">รหัส: ${escapeHtml(p.student_code || '-')} · ชื่อเล่น: ${escapeHtml(p.nickname)}</div>
+              <div class="font-bold text-slate-900">${escapeHtml(p.nickname)}</div>
+              <div class="text-xs font-mono text-slate-500">รหัส: ${escapeHtml(p.student_code || '-')}</div>
             </td>
             <td class="py-3.5 px-4">
               <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold ${team.badge}">
@@ -1837,6 +1888,7 @@
             </td>
             <td class="py-3.5 px-4 text-right font-mono font-extrabold text-slate-900 tabular-nums">${(p.score || 0).toLocaleString()}</td>
             <td class="py-3.5 px-4 text-right font-mono font-bold text-slate-800 tabular-nums">${accuracy}% <span class="text-xs font-normal text-slate-500">(${correct}/${totalQ})</span></td>
+            <td class="py-3.5 px-4 text-center">${passBadge}</td>
             <td class="py-3.5 px-4">${weakHtml}</td>
           </tr>
         `;
@@ -1845,17 +1897,19 @@
 
     function exportCsv() {
       const totalQ = Math.max(1, hostQuestions.length);
+      const roomQuiz = allQuizzes.find(q => q.id === hostRoom?.quiz_id);
+      const passThreshold = roomQuiz?.pass_score_pct ?? 60;
       const sortedPlayers = [...hostPlayers].sort((a, b) => (b.score || 0) - (a.score || 0));
-      const headers = ['อันดับ', 'รหัสนักเรียน', 'ชื่อ-นามสกุล', 'ชื่อเล่น', 'ห้องเรียน', 'ทีม', 'คะแนนรวม', 'ตอบถูก(ข้อ)', 'จำนวนข้อทั้งหมด', 'ความแม่นยำ(%)', 'หัวข้อที่ควรเสริม'];
+      const headers = ['อันดับ', 'รหัสนักเรียน', 'ชื่อเล่น', 'ห้องเรียน', 'ทีม', 'คะแนนรวม', 'ตอบถูก(ข้อ)', 'จำนวนข้อทั้งหมด', 'ความแม่นยำ(%)', 'ผลการประเมิน', 'หัวข้อที่ควรเสริม'];
       const rows = sortedPlayers.map((p, idx) => {
         const team = TEAMS.find(t => t.id === p.team);
         const correct = p.correct_count || 0;
         const accuracy = Math.round((correct / totalQ) * 100);
+        const statusText = accuracy >= passThreshold ? 'ผ่านเกณฑ์' : 'ไม่ผ่านเกณฑ์';
         const weak = getStudentWeakTopics(p.id).join('; ') || 'ไม่มี';
         return [
           idx + 1,
           `"${String(p.student_code || '-').replace(/"/g, '""')}"`,
-          `"${String(p.full_name || p.nickname || '').replace(/"/g, '""')}"`,
           `"${String(p.nickname || '').replace(/"/g, '""')}"`,
           `"${String(hostRoom?.classroom || '-').replace(/"/g, '""')}"`,
           `"${team ? team.name : p.team}"`,
@@ -1863,6 +1917,7 @@
           correct,
           totalQ,
           accuracy,
+          `"${statusText}"`,
           `"${weak.replace(/"/g, '""')}"`,
         ].join(',');
       });
@@ -1932,7 +1987,7 @@
               <div class="font-bold text-sm text-slate-900 truncate">${escapeHtml(q.title)}</div>
               ${ownerBadge}
             </div>
-            <div class="text-xs text-slate-500 mt-0.5">${escapeHtml(q.subject || 'ไม่ระบุวิชา')}${!isOwner && q.teacher_name ? ` · โดย ${escapeHtml(q.teacher_name)}` : ''}</div>
+            <div class="text-xs text-slate-500 mt-0.5">${escapeHtml(q.subject || 'ไม่ระบุวิชา')} · เกณฑ์ผ่าน ${q.pass_score_pct ?? 60}%${!isOwner && q.teacher_name ? ` · โดย ${escapeHtml(q.teacher_name)}` : ''}</div>
           </button>
         `;
       }).join('');
@@ -2002,6 +2057,7 @@
       if (!currentTeacher) return;
       const title = document.getElementById('new-quiz-title').value.trim();
       const subject = document.getElementById('new-quiz-subject').value.trim();
+      const pass_score_pct = Math.max(10, Math.min(100, Number(document.getElementById('new-quiz-pass-pct').value) || 60));
       const is_public = document.getElementById('new-quiz-public').checked;
       if (!title) return;
 
@@ -2010,6 +2066,7 @@
         .insert([{
           title,
           subject,
+          pass_score_pct,
           is_public,
           teacher_id: currentTeacher.id,
           teacher_name: getTeacherName(currentTeacher),
@@ -2060,9 +2117,15 @@
       await loadBuilderQuestions(selectedBuilderQuizId);
     }
 
-    // ==================== ตรรกะฝั่งคุณครู: LEARNING ANALYTICS ====================
+    // ==================== ตรรกะฝั่งคุณครู: LEARNING ANALYTICS (PASS/FAIL) ====================
+    let lastAnalyticsStudentRows = [];
+
     async function loadLearningAnalytics() {
       if (!currentTeacher) return;
+      const threshold = Number(document.getElementById('analytics-pass-threshold')?.value || 60);
+      const statusFilter = document.getElementById('analytics-filter-status')?.value || 'all';
+      const searchQ = (document.getElementById('analytics-search-student')?.value || '').trim().toLowerCase();
+
       const { data: roomsData } = await supabaseClient
         .from('rooms')
         .select('*')
@@ -2123,10 +2186,11 @@
           .map(([topic, st]) => {
             const pct = Math.round((st.correct / st.total) * 100);
             const avgSec = (st.timeMs / st.total / 1000).toFixed(1);
-            const barColor = pct >= 70 ? 'bg-emerald-500' : pct >= 50 ? 'bg-amber-500' : 'bg-rose-500';
-            const badge = pct < 60
-              ? '<span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-800 text-xs font-bold">จุดที่ควรเสริม</span>'
-              : '<span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-xs font-bold">เข้าใจดี</span>';
+            const isTopicPass = pct >= threshold;
+            const barColor = isTopicPass ? 'bg-emerald-500' : pct >= threshold - 15 ? 'bg-amber-500' : 'bg-rose-500';
+            const badge = isTopicPass
+              ? '<span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-xs font-bold">ผ่านเกณฑ์</span>'
+              : '<span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-800 text-xs font-bold">จุดที่ควรเสริม</span>';
             return `
               <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-2.5">
                 <div class="flex items-center justify-between gap-2">
@@ -2145,7 +2209,7 @@
           }).join('');
       }
 
-      // 2. สรุปรายบุคคล (ผูกตาม student_code หรือชื่อ)
+      // 2. สรุปรายบุคคล + KPI ผ่าน/ไม่ผ่านเกณฑ์
       const studentStats = {};
       filteredAnswers.forEach(a => {
         const p = playerMap.get(a.player_id);
@@ -2155,7 +2219,7 @@
         if (!studentStats[key]) {
           studentStats[key] = {
             code: p.student_code || '-',
-            name: p.full_name || p.nickname,
+            nickname: p.nickname || p.full_name || '-',
             classroom: r?.classroom || '-',
             total: 0,
             correct: 0,
@@ -2172,38 +2236,90 @@
         if (a.is_correct) studentStats[key].topics[topic].correct += 1;
       });
 
-      const studentRows = Object.values(studentStats).sort((a, b) => (a.correct / a.total) - (b.correct / b.total));
-      document.getElementById('analytics-student-total').textContent = `${studentRows.length} คน`;
+      const allStudentRows = Object.values(studentStats).map(s => {
+        const pct = Math.round((s.correct / s.total) * 100);
+        const passed = pct >= threshold;
+        const weakTopics = Object.entries(s.topics)
+          .filter(([, ts]) => Math.round((ts.correct / ts.total) * 100) < threshold)
+          .map(([tName, ts]) => `${tName} (${Math.round((ts.correct / ts.total) * 100)}%)`);
+        return { ...s, pct, passed, weakTopics };
+      }).sort((a, b) => a.pct - b.pct);
+
+      const passedCount = allStudentRows.filter(s => s.passed).length;
+      const failedCount = allStudentRows.length - passedCount;
+      const passRate = allStudentRows.length > 0 ? Math.round((passedCount / allStudentRows.length) * 100) : 0;
+
+      document.getElementById('kpi-total-students').textContent = allStudentRows.length;
+      document.getElementById('kpi-passed-students').textContent = passedCount;
+      document.getElementById('kpi-failed-students').textContent = failedCount;
+      document.getElementById('kpi-pass-rate').textContent = `${passRate}%`;
+
+      const visibleRows = allStudentRows.filter(s => {
+        if (statusFilter === 'pass' && !s.passed) return false;
+        if (statusFilter === 'fail' && s.passed) return false;
+        if (searchQ && !(`${s.code} ${s.nickname}`.toLowerCase().includes(searchQ))) return false;
+        return true;
+      });
+
+      lastAnalyticsStudentRows = visibleRows;
+      document.getElementById('analytics-student-total').textContent = `${visibleRows.length} คน`;
 
       const tbody = document.getElementById('analytics-students-body');
-      if (studentRows.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" class="py-10 text-center text-slate-400">ยังไม่มีประวัติการตอบคำถามรายบุคคล</td></tr>`;
+      if (visibleRows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-slate-400">ไม่พบข้อมูลนักเรียนตามเงื่อนไขที่เลือก</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = studentRows.map(s => {
-        const pct = Math.round((s.correct / s.total) * 100);
-        const weakTopics = Object.entries(s.topics)
-          .filter(([, ts]) => (ts.correct / ts.total) < 0.6)
-          .map(([tName, ts]) => `${tName} (${Math.round((ts.correct / ts.total) * 100)}%)`);
+      tbody.innerHTML = visibleRows.map(s => {
+        const statusBadge = s.passed
+          ? `<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">ผ่านเกณฑ์</span>`
+          : `<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-extrabold">ไม่ผ่านเกณฑ์</span>`;
 
-        const weakHtml = weakTopics.length > 0
-          ? weakTopics.map(wt => `<span class="inline-block px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold mr-1 mb-1">${escapeHtml(wt)}</span>`).join('')
+        const weakHtml = s.weakTopics.length > 0
+          ? s.weakTopics.map(wt => `<span class="inline-block px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold mr-1 mb-1">${escapeHtml(wt)}</span>`).join('')
           : `<span class="text-xs font-semibold text-emerald-700">ผ่านทุกหัวข้อ</span>`;
 
         return `
           <tr class="hover:bg-slate-50/80 transition">
             <td class="py-3.5 px-4">
-              <div class="font-bold text-slate-900">${escapeHtml(s.name)}</div>
-              <div class="text-xs text-slate-500">รหัส: ${escapeHtml(s.code)}</div>
+              <div class="font-bold text-slate-900">${escapeHtml(s.nickname)}</div>
+              <div class="text-xs font-mono text-slate-500">รหัส: ${escapeHtml(s.code)}</div>
             </td>
             <td class="py-3.5 px-4 text-slate-700 font-semibold">${escapeHtml(s.classroom)}</td>
-            <td class="py-3.5 px-4 text-right font-mono text-slate-700 tabular-nums">${s.correct} / ${s.total}</td>
-            <td class="py-3.5 px-4 text-right font-mono font-extrabold tabular-nums ${pct >= 70 ? 'text-emerald-600' : pct >= 50 ? 'text-amber-600' : 'text-rose-600'}">${pct}%</td>
+            <td class="py-3.5 px-4 text-right font-mono text-slate-700 tabular-nums whitespace-nowrap">${s.correct} / ${s.total}</td>
+            <td class="py-3.5 px-4 text-right font-mono font-extrabold tabular-nums whitespace-nowrap ${s.passed ? 'text-emerald-600' : 'text-rose-600'}">${s.pct}%</td>
+            <td class="py-3.5 px-4 text-center whitespace-nowrap">${statusBadge}</td>
             <td class="py-3.5 px-4">${weakHtml}</td>
           </tr>
         `;
       }).join('');
+    }
+
+    function exportAnalyticsCsv() {
+      const threshold = Number(document.getElementById('analytics-pass-threshold')?.value || 60);
+      const classroom = document.getElementById('analytics-filter-classroom')?.value || 'all';
+      const headers = ['รหัสนักเรียน', 'ชื่อเล่น', 'ห้องเรียน', 'ตอบถูก', 'ตอบทั้งหมด', 'ความแม่นยำ(%)', `ผลการประเมิน(เกณฑ์ ${threshold}%)`, 'หัวข้อที่ยังไม่ผ่านเกณฑ์'];
+      const rows = lastAnalyticsStudentRows.map(s => [
+        `"${String(s.code).replace(/"/g, '""')}"`,
+        `"${String(s.nickname).replace(/"/g, '""')}"`,
+        `"${String(s.classroom).replace(/"/g, '""')}"`,
+        s.correct,
+        s.total,
+        s.pct,
+        `"${s.passed ? 'ผ่านเกณฑ์' : 'ไม่ผ่านเกณฑ์'}"`,
+        `"${(s.weakTopics.join('; ') || 'ไม่มี').replace(/"/g, '""')}"`,
+      ].join(','));
+
+      const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `QuizClass-PassFail-${classroom}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
     }
 
     // ==================== ตรรกะฝั่งนักเรียน (PLAY) ====================
@@ -2248,7 +2364,6 @@
       e.preventDefault();
       const pin = document.getElementById('input-pin').value.trim();
       const studentCode = document.getElementById('input-student-code').value.trim();
-      const fullName = document.getElementById('input-full-name').value.trim();
       const nickname = document.getElementById('input-nickname').value.trim();
       document.getElementById('join-error').classList.add('hidden');
 
@@ -2256,8 +2371,8 @@
         showJoinError('กรุณากรอกรหัสห้อง PIN 6 หลักให้ถูกต้อง');
         return;
       }
-      if (!studentCode || !fullName || !nickname) {
-        showJoinError('กรุณากรอกรหัสนักเรียน ชื่อ-นามสกุล และชื่อเล่นให้ครบถ้วน');
+      if (!studentCode || !nickname) {
+        showJoinError('กรุณากรอกรหัสนักเรียนและชื่อเล่นในเกมให้ครบถ้วน');
         return;
       }
       if (!selectedTeam) {
@@ -2297,7 +2412,6 @@
           .insert([{
             room_id: room.id,
             student_code: studentCode,
-            full_name: fullName,
             nickname,
             team: selectedTeam,
             score: 0,
@@ -2787,6 +2901,10 @@
     document.getElementById('form-create-quiz').addEventListener('submit', handleCreateQuiz);
     document.getElementById('form-add-question').addEventListener('submit', handleAddQuestion);
     document.getElementById('analytics-filter-classroom').addEventListener('change', loadLearningAnalytics);
+    document.getElementById('analytics-pass-threshold').addEventListener('change', loadLearningAnalytics);
+    document.getElementById('analytics-filter-status').addEventListener('change', loadLearningAnalytics);
+    document.getElementById('analytics-search-student').addEventListener('input', loadLearningAnalytics);
+    document.getElementById('btn-export-analytics-csv').addEventListener('click', exportAnalyticsCsv);
     document.getElementById('btn-refresh-analytics').addEventListener('click', loadLearningAnalytics);
 
     // Play
