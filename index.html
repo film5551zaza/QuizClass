@@ -45,7 +45,7 @@
       }
     }
     @media print {
-      header, nav, #btn-export-csv, #btn-new-room-report, #btn-refresh-analytics, #analytics-filter-classroom {
+      header, nav, footer, #host-breadcrumbs, #app-toast-stack, #btn-export-csv, #btn-new-room-report, #btn-refresh-analytics, #analytics-filter-classroom {
         display: none !important;
       }
       body { background: #ffffff !important; }
@@ -80,6 +80,22 @@
     .pop-in {
       animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
+    @keyframes appToastIn {
+      0% { opacity: 0; transform: translateY(14px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .app-toast-enter {
+      animation: appToastIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes shimmerSlide {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .skeleton {
+      background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+      background-size: 200% 100%;
+      animation: shimmerSlide 1.35s ease-in-out infinite;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased">
@@ -96,6 +112,9 @@
       </div>
     </div>
   </div>
+
+  <!-- Toast แจ้งเตือนการทำงานทั่วไป (มุมขวาล่าง) -->
+  <div id="app-toast-stack" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 w-[calc(100%-2.5rem)] max-w-sm pointer-events-none"></div>
 
   <!-- แถบนำทางด้านบน -->
   <header class="bg-white/95 backdrop-blur border-b border-slate-200/90 sticky top-0 z-30">
@@ -333,28 +352,69 @@
       </div>
     </section>
 
-    <!-- พื้นที่ทำงานครู (แสดงหลังล็อกอินแล้ว) -->
-    <div id="host-workspace" class="hidden space-y-6">
+    <!-- Skeleton ระหว่างตรวจสอบสิทธิ์ครู -->
+    <section id="host-auth-skeleton" class="hidden space-y-5 py-2">
+      <div class="flex items-center gap-2">
+        <div class="skeleton h-4 w-16 rounded-md"></div>
+        <div class="skeleton h-4 w-24 rounded-md"></div>
+        <div class="skeleton h-4 w-28 rounded-md"></div>
+      </div>
+      <div class="skeleton h-14 w-full max-w-2xl rounded-2xl"></div>
+      <div class="bg-white rounded-3xl border border-slate-200 p-8 space-y-4">
+        <div class="skeleton h-7 w-64 rounded-lg"></div>
+        <div class="skeleton h-4 w-96 max-w-full rounded-md"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+          <div class="skeleton h-14 rounded-2xl"></div>
+          <div class="skeleton h-14 rounded-2xl"></div>
+        </div>
+      </div>
+    </section>
 
-    <!-- แถบเมนูย่อยของครูพร้อมไอคอนชัดเจน -->
-    <nav class="flex items-center gap-1.5 bg-white p-1.5 rounded-2xl border border-slate-200 w-full sm:w-fit overflow-x-auto shadow-xs">
-      <button type="button" data-host-tab="live" class="host-tab-btn shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition bg-slate-900 text-white">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-        <span>จัดการแข่งขันสด</span>
-      </button>
-      <button type="button" data-host-tab="builder" class="host-tab-btn shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition text-slate-600 hover:bg-slate-100">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-        <span>คลังข้อสอบ</span>
-      </button>
-      <button type="button" data-host-tab="analytics" class="host-tab-btn shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition text-slate-600 hover:bg-slate-100">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-        <span>วิเคราะห์ผ่านเกณฑ์</span>
-      </button>
-      <button id="btn-tab-admin" type="button" data-host-tab="admin" class="host-tab-btn hidden shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition text-slate-600 hover:bg-slate-100">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-        <span>จัดการสิทธิ์ครู</span>
-      </button>
-    </nav>
+    <!-- พื้นที่ทำงานครู (แสดงหลังล็อกอินแล้ว) -->
+    <div id="host-workspace" class="hidden flex-1 flex flex-col space-y-5">
+
+    <!-- Breadcrumbs + แถบนาวิเกเตอร์ระบบครู -->
+    <div class="space-y-3">
+      <div id="host-breadcrumbs" aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-slate-500 px-1">
+        <button id="bc-home" type="button" class="inline-flex items-center gap-1 hover:text-blue-700 transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          <span>หน้าแรก</span>
+        </button>
+        <svg class="w-3.5 h-3.5 text-slate-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        <span class="text-slate-600">ระบบครูผู้สอน</span>
+        <svg class="w-3.5 h-3.5 text-slate-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        <span id="bc-current-tab" class="text-[#14296B] font-bold">จัดการแข่งขันสด</span>
+        <span id="bc-sub-sep" class="hidden text-slate-300">›</span>
+        <span id="bc-sub-label" class="hidden text-slate-700 font-bold"></span>
+      </div>
+
+      <!-- แถบนาวิเกเตอร์หลักของครู -->
+      <nav aria-label="เมนูหลักคุณครู" class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-1.5 flex items-center justify-between gap-2 overflow-x-auto">
+        <div class="flex items-center gap-1.5">
+          <button type="button" data-host-tab="live" class="host-tab-btn shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition bg-[#14296B] text-white shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span>จัดการแข่งขันสด</span>
+          </button>
+          <button type="button" data-host-tab="builder" class="host-tab-btn shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition text-slate-600 hover:bg-slate-100 hover:text-slate-900">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+            <span>คลังข้อสอบ</span>
+          </button>
+          <button type="button" data-host-tab="analytics" class="host-tab-btn shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition text-slate-600 hover:bg-slate-100 hover:text-slate-900">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+            <span>วิเคราะห์ผ่านเกณฑ์</span>
+          </button>
+          <button id="btn-tab-admin" type="button" data-host-tab="admin" class="host-tab-btn hidden shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition text-slate-600 hover:bg-slate-100 hover:text-slate-900">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            <span>จัดการสิทธิ์ครู</span>
+          </button>
+        </div>
+
+        <div class="hidden lg:flex items-center gap-2 pr-2 text-xs text-slate-500 shrink-0">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>พร้อมใช้งาน</span>
+        </div>
+      </nav>
+    </div>
 
     <!-- ========== TAB 1: จัดการแข่งขันสด (LIVE) ========== -->
     <div id="host-tab-live" class="space-y-6">
@@ -783,6 +843,22 @@
       </div>
     </div>
 
+    <!-- Footer ระบบคุณครู -->
+    <footer id="host-footer" class="mt-auto pt-8">
+      <div class="border-t border-slate-200 pt-5 pb-2 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-slate-700">QuizClass Teacher Console</span>
+          <span>·</span>
+          <span>ระบบจัดการเรียนรู้เชิงรุกและติดตามเกณฑ์ผ่านรายบุคคล</span>
+        </div>
+        <div class="flex items-center gap-4">
+          <button id="footer-go-landing" type="button" class="hover:text-blue-700 font-semibold transition">หน้าแรก</button>
+          <button id="footer-go-play" type="button" class="hover:text-blue-700 font-semibold transition">โหมดนักเรียน</button>
+          <span class="text-slate-400">Powered by Supabase Realtime</span>
+        </div>
+      </div>
+    </footer>
+
     </div><!-- end #host-workspace -->
   </main>
 
@@ -1039,6 +1115,84 @@
       const banner = document.getElementById('error-banner');
       document.getElementById('error-banner-text').textContent = msg;
       banner.classList.remove('hidden');
+      showAppToast(msg, 'error');
+    }
+
+    function showAppToast(message, type = 'info') {
+      const stack = document.getElementById('app-toast-stack');
+      if (!stack) return;
+
+      const palette = {
+        success: { bg: 'bg-emerald-950 border-emerald-500/60 text-white', iconBg: 'bg-emerald-500 text-white', icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>' },
+        error:   { bg: 'bg-rose-950 border-rose-500/60 text-white',       iconBg: 'bg-rose-500 text-white',    icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>' },
+        warning: { bg: 'bg-amber-950 border-amber-500/60 text-white',     iconBg: 'bg-amber-400 text-slate-950', icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>' },
+        info:    { bg: 'bg-slate-900 border-blue-500/60 text-white',      iconBg: 'bg-blue-500 text-white',    icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>' },
+      };
+      const st = palette[type] || palette.info;
+
+      const item = document.createElement('div');
+      item.className = `app-toast-enter pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-2xl border shadow-xl ${st.bg}`;
+      item.innerHTML = `
+        <div class="w-8 h-8 rounded-xl ${st.iconBg} flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">${st.icon}</svg>
+        </div>
+        <p class="text-xs sm:text-sm font-semibold flex-1 leading-snug">${escapeHtml(message)}</p>
+        <button type="button" class="text-white/60 hover:text-white text-xs font-bold px-1">✕</button>
+      `;
+
+      const removeToast = () => {
+        item.style.opacity = '0';
+        item.style.transform = 'translateY(8px)';
+        item.style.transition = 'all 0.2s ease';
+        setTimeout(() => item.remove(), 200);
+      };
+      item.querySelector('button').addEventListener('click', removeToast);
+      stack.appendChild(item);
+      setTimeout(removeToast, 3600);
+    }
+
+    const HOST_TAB_LABELS = {
+      live: 'จัดการแข่งขันสด',
+      builder: 'คลังข้อสอบ',
+      analytics: 'วิเคราะห์ผ่านเกณฑ์',
+      admin: 'จัดการสิทธิ์ครู',
+    };
+
+    function updateHostBreadcrumbs(tab = activeHostTab, subLabel = '') {
+      const tabEl = document.getElementById('bc-current-tab');
+      const sepEl = document.getElementById('bc-sub-sep');
+      const subEl = document.getElementById('bc-sub-label');
+      if (!tabEl) return;
+      tabEl.textContent = HOST_TAB_LABELS[tab] || 'จัดการแข่งขันสด';
+      if (subLabel) {
+        sepEl.classList.remove('hidden');
+        subEl.classList.remove('hidden');
+        subEl.textContent = subLabel;
+      } else {
+        sepEl.classList.add('hidden');
+        subEl.classList.add('hidden');
+      }
+    }
+
+    function skeletonRowsHtml(cols, count = 4) {
+      return Array.from({ length: count }).map(() => `
+        <tr>
+          ${Array.from({ length: cols }).map(() => `<td class="py-4 px-4"><div class="skeleton h-4 rounded-md w-full"></div></td>`).join('')}
+        </tr>
+      `).join('');
+    }
+
+    function skeletonCardsHtml(count = 3) {
+      return Array.from({ length: count }).map(() => `
+        <div class="p-4 rounded-2xl bg-white border border-slate-200 space-y-3">
+          <div class="flex justify-between gap-2">
+            <div class="skeleton h-4 w-32 rounded-md"></div>
+            <div class="skeleton h-4 w-16 rounded-md"></div>
+          </div>
+          <div class="skeleton h-3 w-24 rounded-md"></div>
+          <div class="skeleton h-2.5 w-full rounded-full"></div>
+        </div>
+      `).join('');
     }
 
     async function fetchQuizzes() {
@@ -1139,12 +1293,10 @@
     }
 
     async function syncTeacherAuthUI() {
-      const { data: { session } } = await supabaseClient.auth.getSession();
-      currentTeacher = session?.user || null;
-
       const authGate = document.getElementById('host-auth-gate');
       const verifyGate = document.getElementById('host-verify-gate');
       const workspace = document.getElementById('host-workspace');
+      const authSkeleton = document.getElementById('host-auth-skeleton');
       const userPill = document.getElementById('teacher-user-pill');
       const realtimeBadge = document.getElementById('realtime-status');
       const adminTabBtn = document.getElementById('btn-tab-admin');
@@ -1152,11 +1304,22 @@
       if (activeMode !== 'host') {
         userPill.classList.add('hidden');
         userPill.classList.remove('flex');
+        authSkeleton.classList.add('hidden');
         return;
       }
 
+      // แสดง Skeleton ระหว่างตรวจสอบสิทธิ์กับ Supabase
+      authGate.classList.add('hidden');
+      verifyGate.classList.add('hidden');
+      workspace.classList.add('hidden');
+      authSkeleton.classList.remove('hidden');
+
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      currentTeacher = session?.user || null;
+
       if (!currentTeacher) {
         teacherProfile = null;
+        authSkeleton.classList.add('hidden');
         authGate.classList.remove('hidden');
         verifyGate.classList.add('hidden');
         workspace.classList.add('hidden');
@@ -1169,6 +1332,7 @@
       // ตรวจสอบสิทธิ์ในตาราง approved_teachers (ระบบปิดเฉพาะครู)
       const { data: statusData } = await supabaseClient.rpc('get_my_teacher_status');
       teacherProfile = statusData || { approved: false, role: null };
+      authSkeleton.classList.add('hidden');
 
       if (!teacherProfile.approved) {
         authGate.classList.add('hidden');
@@ -1198,6 +1362,7 @@
       const isAdmin = teacherProfile.role === 'admin';
       adminTabBtn.classList.toggle('hidden', !isAdmin);
 
+      updateHostBreadcrumbs(activeHostTab);
       await loadHostQuizzesDropdown();
     }
 
@@ -1229,11 +1394,24 @@
     }
 
     async function loadAdminPanel() {
+      const list = document.getElementById('admin-teachers-list');
+      list.innerHTML = Array.from({ length: 3 }).map(() => `
+        <div class="py-3.5 flex items-center justify-between gap-3">
+          <div class="space-y-1.5 flex-1">
+            <div class="skeleton h-4 w-40 rounded-md"></div>
+            <div class="skeleton h-3 w-52 rounded-md"></div>
+          </div>
+          <div class="skeleton h-7 w-16 rounded-lg"></div>
+        </div>
+      `).join('');
+
       const { data, error } = await supabaseClient.rpc('admin_get_teacher_panel');
-      if (error || !data?.ok) return;
+      if (error || !data?.ok) {
+        list.innerHTML = `<p class="text-xs text-rose-500 py-6 text-center">โหลดรายชื่อครูไม่สำเร็จ</p>`;
+        return;
+      }
 
       document.getElementById('admin-current-code').textContent = data.invite_code || '-';
-      const list = document.getElementById('admin-teachers-list');
       const teachers = data.teachers || [];
       if (teachers.length === 0) {
         list.innerHTML = `<p class="text-xs text-slate-400 py-6 text-center">ยังไม่มีรายชื่อครู</p>`;
@@ -1257,6 +1435,7 @@
         btn.addEventListener('click', async () => {
           const email = btn.getAttribute('data-remove-email');
           await supabaseClient.rpc('admin_remove_teacher', { p_email: email });
+          showAppToast(`ระงับสิทธิ์ ${email} เรียบร้อยแล้ว`, 'warning');
           await loadAdminPanel();
         });
       });
@@ -1273,6 +1452,7 @@
       }
       document.getElementById('admin-add-email').value = '';
       document.getElementById('admin-add-name').value = '';
+      showAppToast(`เพิ่มสิทธิ์ครูให้ ${email} เรียบร้อยแล้ว`, 'success');
       await loadAdminPanel();
     }
 
@@ -1285,6 +1465,7 @@
         return;
       }
       document.getElementById('input-new-invite-code').value = '';
+      showAppToast(`อัปเดตรหัสเชิญครูเป็น ${newCode} แล้ว`, 'success');
       await loadAdminPanel();
     }
 
@@ -1390,9 +1571,14 @@
         const isMe = btn.getAttribute('data-host-tab') === tab;
         const isHidden = btn.classList.contains('hidden');
         btn.className = `host-tab-btn ${isHidden ? 'hidden ' : ''}shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition ${
-          isMe ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'
+          isMe ? 'bg-[#14296B] text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
         }`;
       });
+
+      const sub = (tab === 'live' && hostRoom)
+        ? (hostRoom.status === 'finished' ? 'รายงานสรุปผล' : `ห้อง PIN ${hostRoom.pin_code}`)
+        : '';
+      updateHostBreadcrumbs(tab, sub);
 
       if (tab === 'live') loadHostQuizzesDropdown();
       if (tab === 'builder') loadQuizBuilder();
@@ -1484,6 +1670,8 @@
         document.getElementById('header-pin-badge').classList.remove('hidden');
         document.getElementById('header-pin-badge').classList.add('flex');
 
+        updateHostBreadcrumbs('live', `ห้อง PIN ${hostRoom.pin_code}`);
+        showAppToast(`เปิดห้องแข่งขัน PIN ${hostRoom.pin_code} สำเร็จ!`, 'success');
         renderLobbyTeams();
         subscribeHostRealtime(hostRoom.id);
       } catch (err) {
@@ -1983,6 +2171,14 @@
 
     // ==================== ตรรกะฝั่งคุณครู: QUIZ BUILDER ====================
     async function loadQuizBuilder() {
+      document.getElementById('builder-quiz-list').innerHTML = Array.from({ length: 3 }).map(() => `
+        <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50 space-y-2">
+          <div class="skeleton h-4 w-3/4 rounded-md"></div>
+          <div class="skeleton h-3 w-1/2 rounded-md"></div>
+        </div>
+      `).join('');
+      document.getElementById('builder-questions-list').innerHTML = skeletonCardsHtml(2);
+
       await fetchQuizzes();
       if (!selectedBuilderQuizId && allQuizzes.length > 0) {
         selectedBuilderQuizId = allQuizzes[0].id;
@@ -1990,6 +2186,8 @@
       renderBuilderQuizList();
       if (selectedBuilderQuizId) {
         await loadBuilderQuestions(selectedBuilderQuizId);
+      } else {
+        document.getElementById('builder-questions-list').innerHTML = `<p class="text-sm text-slate-400 text-center py-8">ยังไม่มีชุดคำถาม สร้างชุดคำถามใหม่ทางซ้ายได้เลย</p>`;
       }
     }
 
@@ -2107,6 +2305,7 @@
       document.getElementById('new-quiz-subject').value = '';
       document.getElementById('new-quiz-public').checked = false;
       selectedBuilderQuizId = data.id;
+      showAppToast(`สร้างชุดคำถาม "${title}" สำเร็จ!`, 'success');
       await loadQuizBuilder();
     }
 
@@ -2140,6 +2339,7 @@
       document.getElementById('new-q-c1').value = '';
       document.getElementById('new-q-c2').value = '';
       document.getElementById('new-q-c3').value = '';
+      showAppToast('เพิ่มข้อคำถามลงคลังเรียบร้อยแล้ว', 'success');
       await loadBuilderQuestions(selectedBuilderQuizId);
     }
 
@@ -2254,6 +2454,10 @@
       const threshold = Number(document.getElementById('analytics-pass-threshold')?.value || 60);
       const statusFilter = document.getElementById('analytics-filter-status')?.value || 'all';
       const searchQ = (document.getElementById('analytics-search-student')?.value || '').trim().toLowerCase();
+
+      // แสดง Skeleton ระหว่างโหลดข้อมูลวิเคราะห์ผล
+      document.getElementById('analytics-topics-grid').innerHTML = skeletonCardsHtml(3);
+      document.getElementById('analytics-students-body').innerHTML = skeletonRowsHtml(6, 4);
 
       const { data: roomsData } = await supabaseClient
         .from('rooms')
@@ -2965,6 +3169,9 @@
     document.getElementById('btn-choose-host').addEventListener('click', () => setAppMode('host'));
     document.getElementById('btn-home-brand').addEventListener('click', () => setAppMode('landing'));
     document.getElementById('btn-switch-role').addEventListener('click', () => setAppMode('landing'));
+    document.getElementById('bc-home').addEventListener('click', () => setAppMode('landing'));
+    document.getElementById('footer-go-landing').addEventListener('click', () => setAppMode('landing'));
+    document.getElementById('footer-go-play').addEventListener('click', () => setAppMode('play'));
 
     // Teacher Auth & Admin
     document.getElementById('btn-google-login').addEventListener('click', handleGoogleLogin);
@@ -2978,7 +3185,10 @@
     document.getElementById('form-update-invite-code').addEventListener('submit', handleAdminUpdateCode);
     document.getElementById('btn-copy-invite-code').addEventListener('click', async () => {
       const code = document.getElementById('admin-current-code').textContent;
-      try { await navigator.clipboard.writeText(code); } catch (_) {}
+      try {
+        await navigator.clipboard.writeText(code);
+        showAppToast('คัดลอกรหัสเชิญครูแล้ว', 'success');
+      } catch (_) {}
     });
 
     // Landing Quick PIN form
@@ -3013,6 +3223,7 @@
       try {
         await navigator.clipboard.writeText(hostRoom.pin_code);
         document.getElementById('copy-pin-label').textContent = 'คัดลอกแล้ว!';
+        showAppToast(`คัดลอกรหัส PIN ${hostRoom.pin_code} แล้ว`, 'success');
         setTimeout(() => { document.getElementById('copy-pin-label').textContent = 'คัดลอก PIN'; }, 2000);
       } catch (_) {}
     });
@@ -3024,6 +3235,7 @@
       try {
         await navigator.clipboard.writeText(shareUrl);
         document.getElementById('copy-link-label').textContent = 'คัดลอกลิงก์แล้ว!';
+        showAppToast('คัดลอกลิงก์ชวนนักเรียนเรียบร้อยแล้ว', 'success');
         setTimeout(() => { document.getElementById('copy-link-label').textContent = 'คัดลอกลิงก์เข้าเล่น'; }, 2000);
       } catch (_) {}
     });
